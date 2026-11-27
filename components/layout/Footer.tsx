@@ -121,8 +121,13 @@ export const Footer = () => {
 
         {/* Legal Links Bar */}
         <div className="border-t border-forest-700 pt-6 mt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-cream-300">
-          <div>
-            © {currentYear} {dict.orgName}. {dict.footer.rights}
+          <div className="text-center md:text-left">
+            <div>
+              © {currentYear} {dict.orgName}. {dict.footer.rights}
+            </div>
+            <div className="mt-1 text-[11px] text-cream-400">
+              IIT Roorkee | Developed by Prashant & Madhav
+            </div>
           </div>
           <div className="flex flex-wrap gap-4 text-[11px]">
             <Link href="/privacy-policy" className="hover:text-saffron-400 transition-colors">

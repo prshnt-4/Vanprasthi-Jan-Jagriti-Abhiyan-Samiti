@@ -19,7 +19,7 @@ export default function RefundPolicyPage() {
         <p>
           {lang === 'hi'
             ? 'संस्था में प्राप्त दान स्वैच्छिक योगदान होता है। यदि किसी तकनीकी त्रुटि के कारण दोहरा दान कट गया हो, तो 7 दिनों के भीतर हमसे ईमेल द्वारा संपर्क करें।'
-            : 'Donations made to the NGO are voluntary contributions. If a duplicate transaction occurs due to a technical failure, please contact info@vanprasthisamiti.org within 7 days for resolution.'}
+            : 'Donations made to the NGO are voluntary contributions. If a duplicate transaction occurs due to a technical failure, please contact info@vanprasthi.org within 7 days for resolution.'}
         </p>
       </div>
     </div>

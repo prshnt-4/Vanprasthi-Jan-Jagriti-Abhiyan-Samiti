@@ -77,6 +77,18 @@ export const getGalleryImages = () => safeGetDocs('gallery_images');
 export const addGalleryImage = (data: any) => addToCollection('gallery_images', data);
 export const deleteGalleryImage = (id: string) => deleteFromCollection('gallery_images', id);
 
+// ─── Members ───────────────────────────────────────────────
+export const getMembers = () => safeGetDocs('members');
+export const addMember = (data: any) => addToCollection('members', data);
+export async function updateMember(id: string, update: any): Promise<void> {
+  if (!db) throw new Error('Firebase Firestore not initialized');
+  await updateDoc(doc(db, 'members', id), {
+    ...update,
+    updatedAt: serverTimestamp(),
+  });
+}
+export const deleteMember = (id: string) => deleteFromCollection('members', id);
+
 // ─── Legal Documents ──────────────────────────────────────
 export async function getLegalDocuments(): Promise<any[]> {
   const list = await safeGetDocs('legal_documents');

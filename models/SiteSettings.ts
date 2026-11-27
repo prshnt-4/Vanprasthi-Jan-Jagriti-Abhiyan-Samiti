@@ -40,7 +40,7 @@ const SiteSettingsSchema = new Schema<ISiteSettings>(
     },
     contactPhone1: { type: String, default: '9897656698' },
     contactPhone2: { type: String, default: '9897042110' },
-    contactEmail: { type: String, default: 'info@vanprasthisamiti.org' },
+    contactEmail: { type: String, default: 'info@vanprasthi.org' },
     contactAddress: {
       en: {
         type: String,

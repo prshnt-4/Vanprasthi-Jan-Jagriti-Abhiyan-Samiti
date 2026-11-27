@@ -15,7 +15,8 @@ import {
   BarChart2,
   LogOut,
   ArrowLeft,
-  Mail
+  Mail,
+  Users
 } from 'lucide-react';
 
 export const AdminSidebar = () => {
@@ -27,6 +28,7 @@ export const AdminSidebar = () => {
     { href: '/admin/campaigns', label: 'Campaigns CMS', icon: Target },
     { href: '/admin/events', label: 'Events Manager', icon: Calendar },
     { href: '/admin/gallery', label: 'Gallery Manager', icon: ImageIcon },
+    { href: '/admin/members', label: 'Members Manager', icon: Users },
     // { href: '/admin/news', label: 'News & Articles', icon: Newspaper },
     { href: '/admin/messages', label: 'Contact Messages', icon: Mail },
     // { href: '/admin/impact', label: 'Impact Metrics (Zero Invention)', icon: BarChart2 },

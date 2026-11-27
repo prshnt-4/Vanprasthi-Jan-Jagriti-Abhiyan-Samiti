@@ -106,7 +106,7 @@ export async function seedDatabase() {
       registrationDate: '06.06.2016',
       contactPhone1: '9897656698',
       contactPhone2: '9897042110',
-      contactEmail: 'info@vanprasthisamiti.org',
+      contactEmail: 'info@vanprasthi.org',
       contactAddress: {
         en: 'Sheelanchal, 19 Bhagirath Kunj, Station Road, Roorkee - 247667, Dist. Haridwar, Uttarakhand',
         hi: 'मुख्यालय- शीलांचल, 19 भागीरथ कुंज, भागीरथी सहकारी आवास समिति, स्टेशन रोड, रुड़की-247667, जिला हरिद्वार (उत्तराखण्ड)',

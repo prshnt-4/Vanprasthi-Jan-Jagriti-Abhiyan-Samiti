@@ -12,7 +12,7 @@ export const dictionary = {
     presidentTitle: 'अध्यक्ष',
     address: 'शीलांचल, 19 भागीरथ कुंज, भागीरथी सहकारी आवास समिति, स्टेशन रोड, रुड़की-247667, जिला हरिद्वार (उत्तराखण्ड)',
     phones: '9897656698, 9897042110',
-    email: 'info@vanprasthisamiti.org',
+    email: 'info@vanprasthi.org',
     nav: {
       home: 'मुख्य पृष्ठ',
       about: 'हमारे बारे में',
@@ -22,6 +22,7 @@ export const dictionary = {
       events: 'कार्यक्रम',
       impact: 'प्रभाव',
       gallery: 'चित्र दीर्घा',
+      members: 'हमारे सदस्य',
       volunteer: 'समाज सेवा से जुड़ें',
       transparency: 'पारदर्शिता',
       news: 'समाचार / लेख',
@@ -117,7 +118,7 @@ export const dictionary = {
     presidentTitle: 'President',
     address: 'Sheelanchal, 19 Bhagirath Kunj, Station Road, Roorkee - 247667, Dist. Haridwar, Uttarakhand',
     phones: '9897656698, 9897042110',
-    email: 'info@vanprasthisamiti.org',
+    email: 'info@vanprasthi.org',
     nav: {
       home: 'Home',
       about: 'About Us',
@@ -127,6 +128,7 @@ export const dictionary = {
       events: 'Events',
       impact: 'Impact',
       gallery: 'Gallery',
+      members: 'Members',
       volunteer: 'Get Involved',
       transparency: 'Transparency',
       news: 'News',

@@ -29,6 +29,7 @@ export const Navbar = () => {
     { href: '/campaigns', label: dict.nav.campaigns },
     { href: '/events', label: dict.nav.events },
     { href: '/gallery', label: dict.nav.gallery },
+    { href: '/members', label: dict.nav.members },
     { href: '/contact', label: dict.nav.contact },
   ];
 
