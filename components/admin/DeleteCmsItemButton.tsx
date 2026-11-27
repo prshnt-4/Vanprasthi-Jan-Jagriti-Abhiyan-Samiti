@@ -10,6 +10,7 @@ type DeleteCmsItemButtonProps = {
   docId: string;
   itemLabel: string;
   onDeleted: () => void;
+  deleteAction?: () => Promise<void>;
 };
 
 export function DeleteCmsItemButton({
@@ -17,6 +18,7 @@ export function DeleteCmsItemButton({
   docId,
   itemLabel,
   onDeleted,
+  deleteAction,
 }: DeleteCmsItemButtonProps) {
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState('');
@@ -28,10 +30,14 @@ export function DeleteCmsItemButton({
     setError('');
     try {
       // Dynamic import to keep this component lightweight
-      const { deleteDoc, doc } = await import('firebase/firestore');
-      const { db } = await import('@/lib/firebase');
-      if (!db) throw new Error('Firebase not configured');
-      await deleteDoc(doc(db, col, docId));
+      if (deleteAction) {
+        await deleteAction();
+      } else {
+        const { deleteDoc, doc } = await import('firebase/firestore');
+        const { db } = await import('@/lib/firebase');
+        if (!db) throw new Error('Firebase not configured');
+        await deleteDoc(doc(db, col, docId));
+      }
       onDeleted();
     } catch (deleteError) {
       setError(deleteError instanceof Error ? deleteError.message : 'Unable to delete this item.');

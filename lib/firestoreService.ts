@@ -8,6 +8,7 @@ import {
   query,
   orderBy,
   serverTimestamp,
+  writeBatch,
 } from 'firebase/firestore';
 import { db } from './firebase';
 
@@ -79,15 +80,75 @@ export const deleteGalleryImage = (id: string) => deleteFromCollection('gallery_
 
 // ─── Members ───────────────────────────────────────────────
 export const getMembers = () => safeGetDocs('members');
-export const addMember = (data: any) => addToCollection('members', data);
-export async function updateMember(id: string, update: any): Promise<void> {
+export async function getAdminMembers(): Promise<any[]> {
   if (!db) throw new Error('Firebase Firestore not initialized');
-  await updateDoc(doc(db, 'members', id), {
-    ...update,
-    updatedAt: serverTimestamp(),
+
+  const [membersSnapshot, privateSnapshot] = await Promise.all([
+    getDocs(collection(db, 'members')).catch((error) => {
+      const message = error instanceof Error ? error.message : 'Unknown Firestore error.';
+      throw new Error(`members read failed: ${message}`);
+    }),
+    getDocs(collection(db, 'member_private')).catch((error) => {
+      const message = error instanceof Error ? error.message : 'Unknown Firestore error.';
+      throw new Error(`private member details read failed: ${message}`);
+    }),
+  ]);
+  const privateDetails = new Map(
+    privateSnapshot.docs.map((member) => [member.id, member.data()])
+  );
+
+  return membersSnapshot.docs.map((member) => {
+    const details = privateDetails.get(member.id);
+    return {
+      ...normalizeDoc(member.id, member.data()),
+      contactNumber: details?.contactNumber || '',
+      address: details?.address || '',
+    };
   });
 }
-export const deleteMember = (id: string) => deleteFromCollection('members', id);
+
+export async function addMember(data: any): Promise<string> {
+  if (!db) throw new Error('Firebase Firestore not initialized');
+
+  const { contactNumber = '', address = '', ...publicData } = data;
+  const memberRef = doc(collection(db, 'members'));
+  const batch = writeBatch(db);
+  batch.set(memberRef, {
+    ...publicData,
+    createdAt: serverTimestamp(),
+  });
+  batch.set(doc(db, 'member_private', memberRef.id), {
+    contactNumber,
+    address,
+    updatedAt: serverTimestamp(),
+  });
+  await batch.commit();
+  return memberRef.id;
+}
+
+export async function updateMember(id: string, update: any): Promise<void> {
+  if (!db) throw new Error('Firebase Firestore not initialized');
+  const { contactNumber = '', address = '', ...publicData } = update;
+  const batch = writeBatch(db);
+  batch.update(doc(db, 'members', id), {
+    ...publicData,
+    updatedAt: serverTimestamp(),
+  });
+  batch.set(doc(db, 'member_private', id), {
+    contactNumber,
+    address,
+    updatedAt: serverTimestamp(),
+  }, { merge: true });
+  await batch.commit();
+}
+
+export async function deleteMember(id: string): Promise<void> {
+  if (!db) throw new Error('Firebase Firestore not initialized');
+  const batch = writeBatch(db);
+  batch.delete(doc(db, 'members', id));
+  batch.delete(doc(db, 'member_private', id));
+  await batch.commit();
+}
 
 // ─── Legal Documents ──────────────────────────────────────
 export async function getLegalDocuments(): Promise<any[]> {

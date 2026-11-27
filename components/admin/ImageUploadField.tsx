@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { ImagePlus, LoaderCircle } from 'lucide-react';
+import { auth } from '@/lib/firebase';
 
 type ImageUploadFieldProps = {
   value: string;
@@ -17,14 +18,17 @@ export function ImageUploadField({ value, onChange }: ImageUploadFieldProps) {
 
     const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
     const uploadPreset = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET;
-
     if (!cloudName || !uploadPreset) {
-      setError('Cloudinary not configured. Set NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME and NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET in .env.local');
+      setError('Cloudinary needs NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME and NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET in .env.local.');
+      return;
+    }
+
+    if (!auth?.currentUser) {
+      setError('Sign in to the admin account before uploading images.');
       return;
     }
 
     setError('');
-    onChange('');
     setUploading(true);
     try {
       const formData = new FormData();
@@ -39,6 +43,10 @@ export function ImageUploadField({ value, onChange }: ImageUploadFieldProps) {
 
       if (!response.ok) {
         throw new Error(result.error?.message || 'Image upload failed.');
+      }
+
+      if (typeof result.secure_url !== 'string') {
+        throw new Error('Cloudinary returned an invalid image URL.');
       }
 
       onChange(result.secure_url);

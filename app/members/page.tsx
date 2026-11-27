@@ -65,7 +65,11 @@ export default function MembersPage() {
               const role = lang === 'hi' ? member.role?.hi : member.role?.en;
               return (
                 <article key={member._id || member.id} className="overflow-hidden rounded-3xl border border-cream-300 bg-white text-center shadow-soft">
-                  <img src={member.photoUrl} alt={name || 'Member'} className="h-72 w-full object-cover" />
+                  <img
+                    src={member.photoUrl}
+                    alt={name || 'Member'}
+                    className="mx-auto mt-6 h-48 w-48 rounded-full border border-cream-200 bg-cream-50 object-contain"
+                  />
                   <div className="space-y-2 p-5">
                     <h2 className="font-serif text-xl font-bold text-maroon-900">{name}</h2>
                     {role && <p className="text-xs font-semibold text-saffron-700">{role}</p>}
