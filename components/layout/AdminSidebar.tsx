@@ -6,7 +6,6 @@ import { usePathname, useRouter } from 'next/navigation';
 import { signOut } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import {
-  Sun,
   LayoutDashboard,
   Target,
   Calendar,
@@ -45,8 +44,8 @@ export const AdminSidebar = () => {
     <aside className="w-64 bg-forest-950 text-cream-100 min-h-screen border-r border-forest-800 flex flex-col justify-between p-4 shrink-0">
       <div className="space-y-6">
         <div className="flex items-center gap-3 border-b border-forest-800 pb-4">
-          <div className="w-10 h-10 rounded-full bg-saffron-600 flex items-center justify-center text-white shadow">
-            <Sun className="w-6 h-6" />
+          <div className="h-10 w-10 overflow-hidden rounded-full border border-saffron-500 bg-white shadow">
+            <img src="/images/vanprasthi-logo.png" alt="Vanprasthi Samiti logo" className="h-full w-full object-contain" />
           </div>
           <div>
             <h2 className="font-serif font-bold text-sm text-saffron-400">NGO Admin CMS</h2>

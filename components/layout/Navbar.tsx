@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from './LanguageContext';
-import { Menu, X, Sun, Phone, ShieldCheck } from 'lucide-react';
+import { Menu, X, Phone, ShieldCheck } from 'lucide-react';
 
 export const Navbar = () => {
   const { lang, setLang, dict } = useLanguage();
@@ -97,8 +97,8 @@ export const Navbar = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Brand Logo & Name */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-forest-700 to-forest-800 border-2 border-saffron-500 flex items-center justify-center text-saffron-400 shadow-md group-hover:scale-105 transition-transform">
-              <Sun className="w-6 h-6 animate-pulse" />
+            <div className="h-10 w-10 sm:h-11 sm:w-11 overflow-hidden rounded-full border-2 border-saffron-500 bg-white shadow-md group-hover:scale-105 transition-transform">
+              <img src="/images/vanprasthi-logo.png" alt="Vanprasthi Samiti logo" className="h-full w-full object-contain" />
             </div>
             <div className="flex flex-col">
               <span className={`text-sm sm:text-base font-bold font-serif leading-tight ${scrolled ? 'text-forest-950' : 'text-white'}`}>

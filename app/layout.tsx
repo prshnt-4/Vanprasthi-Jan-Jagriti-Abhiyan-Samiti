@@ -5,6 +5,10 @@ import { ConditionalSiteChrome } from '@/components/layout/ConditionalSiteChrome
 
 export const metadata: Metadata = {
   title: 'वानप्रस्थी जन-जागृति अभियान समिति, रुड़की | Vanprasthi Jan-Jagriti Abhiyan Samiti',
+  icons: {
+    icon: '/images/vanprasthi-logo.png',
+    apple: '/images/vanprasthi-logo.png',
+  },
   description:
     'Registered non-political NGO (Reg. No. 052/2016-2017) in Roorkee, Uttarakhand dedicated to Swachhata drives, social education, anti-corruption awareness, and community service under President Col. M.P. Sharma (Retd.).',
   keywords: [

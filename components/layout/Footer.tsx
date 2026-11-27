@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { useLanguage } from './LanguageContext';
-import { Sun, Heart, MapPin, Phone, Mail, ShieldCheck } from 'lucide-react';
+import { Heart, MapPin, Phone, Mail, ShieldCheck } from 'lucide-react';
 
 export const Footer = () => {
   const { lang, dict } = useLanguage();
@@ -16,8 +16,8 @@ export const Footer = () => {
           {/* Column 1: Organization Overview */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-saffron-600 flex items-center justify-center text-white">
-                <Sun className="w-6 h-6" />
+              <div className="h-10 w-10 overflow-hidden rounded-full border border-saffron-500 bg-white">
+                <img src="/images/vanprasthi-logo.png" alt="Vanprasthi Samiti logo" className="h-full w-full object-contain" />
               </div>
               <span className="font-serif font-bold text-lg text-cream-50 leading-tight">
                 {dict.orgNameShort}
