@@ -125,8 +125,10 @@ export const Footer = () => {
             <div>
               © {currentYear} {dict.orgName}. {dict.footer.rights}
             </div>
-            <div className="mt-1 text-[11px] text-cream-400">
-              IIT Roorkee | Developed by Prashant & Madhav
+            <div className="mt-1 text-[11px] text-cream-400 flex items-center justify-center md:justify-start gap-1 flex-wrap">
+              <span>Made with</span>
+              <Heart className="w-3 h-3 text-red-400 fill-red-400 inline" aria-label="love" />
+              <span>by IIT Roorkee 2028 Energy Batch- Madhav,Prashant,Vinay,Ruhan,Shourya</span>
             </div>
           </div>
           <div className="flex flex-wrap gap-4 text-[11px]">

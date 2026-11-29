@@ -4,11 +4,11 @@ import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { auth, isFirebaseConfigured } from '@/lib/firebase';
-import { Leaf, Lock, Mail, ArrowRight } from 'lucide-react';
+import { Leaf, Lock, User, ArrowRight } from 'lucide-react';
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('admin@vanprasthisamiti.org');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -24,14 +24,22 @@ export default function AdminLoginPage() {
       return;
     }
 
+    const trimmed = username.trim();
+    const loginEmail =
+      trimmed.toLowerCase() === 'vanprasthijanjagritisamiti'
+        ? 'admin@vanprasthisamiti.org'
+        : trimmed.includes('@')
+          ? trimmed
+          : `${trimmed}@vanprasthisamiti.org`;
+
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      await signInWithEmailAndPassword(auth, loginEmail, password);
       router.push('/admin');
     } catch (err: any) {
       if (err?.code === 'auth/invalid-credential' || err?.code === 'auth/wrong-password') {
-        setError('Invalid email or password.');
+        setError('Invalid username or password.');
       } else if (err?.code === 'auth/user-not-found') {
-        setError('No admin account found with this email.');
+        setError('No admin account found with this username.');
       } else if (err?.code === 'auth/too-many-requests') {
         setError('Too many failed attempts. Please try again later.');
       } else {
@@ -63,14 +71,15 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleLogin} className="space-y-4 text-xs">
           <div>
-            <label className="block font-medium text-gray-700 mb-1">Admin Email</label>
+            <label className="block font-medium text-gray-700 mb-1">Admin Username</label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
+              <User className="w-4 h-4 text-gray-400 absolute left-3 top-3" />
               <input
-                type="email"
+                type="text"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
                 className="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-forest-200 bg-white focus:ring-2 focus:ring-gold-500"
               />
             </div>
